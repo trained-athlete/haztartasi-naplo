@@ -56,3 +56,4 @@ listádon, ott kell frissíteni.
 - Néhány tétel (pl. "HABGENERALIS 2005 KFT", "SHOX KFT", "Fluffy and Me",
   "Konzolvilág", "G26") nem egyértelmű bolt/szolgáltatás számomra - ezeket
   üresen hagytam, neked kell besorolnod.
+  
