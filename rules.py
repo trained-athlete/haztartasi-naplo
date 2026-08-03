@@ -52,7 +52,7 @@ def classify_row(row):
     if "SZÁMLACSOMAG DÍJ VISSZATÉRÍTÉS" in text or "CSOMAGDÍJ VISSZATÉRÍTÉS" in text:
         return "REZSISZÁMLÁK | Bankköltségek", "Bankköltség jóváírás/visszatérítés"
     if "HARSÁNYI ZOLTÁN" in text or "SZARDÍNIA" in text or "SZARDINIA" in text:
-        return "SZÓRAKOZÁS | Csabi - motoros túra", "Bevétel Harsányi Zoltántól, valószínűleg közös szardíniai motortúra elszámolása - ellenőrizd"
+        return "SZÓRAKOZÁS | Csabi - motoros túra", "Bevétel Harsányi Zoltántól, valószínűleg közös motortúra elszámolása - ellenőrizd"
     if "BALOGH SÁNDOR" in text and "NETFLIX" in text:
         return "REZSISZÁMLÁK | Netflix", "Bejövő térítés a Netflix-előfizetés megosztásáért"
     if "BALOGHERIKA" in text.replace(" ", "") and amount > 0:
