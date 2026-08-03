@@ -56,7 +56,7 @@ def classify_row(row):
     if "BALOGH SÁNDOR" in text and "NETFLIX" in text:
         return "REZSISZÁMLÁK | Netflix", "Bejövő térítés a Netflix-előfizetés megosztásáért"
     if "BALOGHERIKA" in text.replace(" ", "") and amount > 0:
-        return "", "Erika saját számlájáról érkező utalás - nem egyértelmű a célja, ellenőrizd (megtakarítás átvezetés? napi kiadás fedezet?)"
+        return "BEVÉTELEK | Egyéb bevételek (MÁK, eladások)", "MÁK kiutalások"
 
     # ---------- Megtakarítások ----------
     if "MAGYAR ÁLLAMKINCSTÁR" in text or "MAGYAR ALLAMKINCSTAR" in text:
@@ -87,7 +87,7 @@ def classify_row(row):
         return "REZSISZÁMLÁK | Vodafone - Csabi+Nóri+Erika", "Ellenőrizd, melyik Vodafone-előfizetés (család vagy E.szülők)"
     if "TELEKOM" in text:
         return "REZSISZÁMLÁK | Telekom - Csabi+Nóri+Balázs+Era", ""
-    if "DIGI " in text or text.strip().endswith("DIGI"):
+    if "DIGI " in text or text.strip().endswith("DIGI") or "SIMPLEP D-UGYFELKAPU" in text:
         return "REZSISZÁMLÁK | Digi (internet+TV)", ""
     if "MVM NEXT" in text or "ELMŰ" in text or "ELMU" in text:
         return "REZSISZÁMLÁK | ELMŰ", ""
@@ -113,7 +113,7 @@ def classify_row(row):
         return "REZSISZÁMLÁK | LinkedIN Learning", ""
     if "GYMNASTICMETHOD" in text:
         return "REZSISZÁMLÁK | Gymnasticmethod", ""
-    if any(k in text for k in ("K&H MOBILINFO", "TRANZAKCIÓS KÖLTSÉG", "SZÁMLACSOMAG", "HAVI SMS", "KAMATADÓ", "MOBILINFO ÜZENETDÍJ")):
+    if any(k in text for k in ("K&H MOBILINFO", "TRANZAKCIÓS KÖLTSÉG", "SZÁMLACSOMAG", "HAVI SMS", "KAMATADÓ", "MOBILINFO ÜZENETDÍJ", "ÉVES KÁRTYADÍJ")) or "Csomagdíj visszatérítés" in tipus:
         return "REZSISZÁMLÁK | Bankköltségek", ""
     if "VOIZ" in text:
         return "REZSISZÁMLÁK | Voiz - hangoskönyv Csabi", "Ellenőrizd: Csabi vagy Erika Voiz-előfizetése"
@@ -145,13 +145,13 @@ def classify_row(row):
         return "BIZTOSÍTÁSI DÍJAK/ADÓK | Gépjárműadó - autó", "Ellenőrizd: autó vagy motor adója"
 
     # ---------- Élelmiszer / napi kiadás ----------
-    if any(k in text for k in ("ALDI", "LIDL", "SPAR ", "TESCO", "COOP", "AUCHAN", "MANNA ABC", "EURO CSEMEGE", "MAGYAR HENTES", "PENNY MARKET")):
+    if any(k in text for k in ("ALDI", "LIDL", "SPAR ", "TESCO", "COOP", "AUCHAN", "MANNA ABC", "EURO CSEMEGE", "MAGYAR HENTES", "PENNY MARKET", "SP ROAST WEBSHOP", "MA'TYA'S CSEME", "BIOTECHUSASHOP")):
         return "ÉLELMISZER + NAPI KIADÁSOK | Bevásárlások", ""
     if "DM 386" in text or "ROSSMANN" in text:
         return "ÉLELMISZER + NAPI KIADÁSOK | Háztartási költségek + drogéria", ""
-    if any(k in text for k in ("SUSHI POP", "PASTA. APALY", "MENZA-WEBCIM", "GELATO", "EGÉSZSÉGKONYHA", "MASINÁS VENDÉGLÖ", "MASINAS VENDEGLO")):
+    if any(k in text for k in ("SUSHI POP", "PASTA. APALY", "MENZA-WEBCIM", "GELATO", "EGÉSZSÉGKONYHA", "MASINÁS VENDÉGLÖ", "MASINAS VENDEGLO", "BOCSIVIKI")):
         return "ÉLELMISZER + NAPI KIADÁSOK | Ebéd Erika és Csabi", ""
-    if any(k in text for k in ("WOLT", "FOODORA", "NETPINCÉR", "NETPINCER")):
+    if any(k in text for k in ("WOLT", "FOODORA", "NETPINCÉR", "NETPINCER", "BEREKGYROS")):
         return "ÉLELMISZER + NAPI KIADÁSOK | Egyéb ételrendelések", ""
     if "VIDAMVASAR PATIKA" in text:
         return "EGYÉB KIADÁSOK | Egészség (orvos, gyógyszerek)", "Ellenőrizd: gyógyszer vagy vitamin"
@@ -169,6 +169,10 @@ def classify_row(row):
         return "EGYÉB KIADÁSOK | Könyvek, újságok, posta, fotókönyv", ""
     if "UNICEF" in text:
         return "EGYÉB KIADÁSOK | Adakozás", ""
+    if "Goldgruber Katalin ev." in text:
+        return "EGYÉB KIADÁSOK | Sport", ""
+    if "VERTEBRA" in text:
+        return "EGYÉB KIADÁSOK | Gyógytorna",""
 
     # ---------- Utazás ----------
     if " MOL " in f" {text} " or text.startswith("MOL") or " MOL" in text:
