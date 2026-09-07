@@ -103,6 +103,8 @@ def classify_row(row):
         return "REZSISZÁMLÁK | Prime video", ""
     if "HBO" in text:
         return "REZSISZÁMLÁK | HBO Max", ""
+    if "KULCS.HVG.HU" in text:
+        return "REZSISZÁMLÁK | HVG előfizetés", ""
     if "TV2PLAY" in text:
         return "REZSISZÁMLÁK | TV2play", ""
     if "SWEET TV" in text or "SWEETTV" in text:
@@ -131,7 +133,7 @@ def classify_row(row):
         return "REZSISZÁMLÁK | Apple storage - Csabi", "Ellenőrizd: lehet Apple storage (Csabi/Nóri/Erika) vagy App Store vásárlás is"
     if "AWMN LIFESTYLE" in text or " AWC" in text:
         return "REZSISZÁMLÁK | Erika klubtagság - AWC", ""
-
+    
     # ---------- Biztosítás / adó ----------
     if "K&H BIZTOSITO" in text:
         return "BIZTOSÍTÁSI DÍJAK/ADÓK | Lakásbiztosítás", "Ellenőrizd: lehet Lakásbiztosítás, Autó Casco vagy Életbiztosítás is"
@@ -145,7 +147,7 @@ def classify_row(row):
         return "BIZTOSÍTÁSI DÍJAK/ADÓK | Gépjárműadó - autó", "Ellenőrizd: autó vagy motor adója"
 
     # ---------- Élelmiszer / napi kiadás ----------
-    if any(k in text for k in ("ALDI", "LIDL", "SPAR ", "TESCO", "COOP", "UNISHOP", "BIOEGESZSEG", "AUCHAN", "MANNA ABC", "EURO CSEMEGE", "MAGYAR HENTES", "PENNY MARKET", "SP ROAST WEBSHOP", "MA'TYA'S CSEME", "MA TYA S", "BIOTECHUSASHOP")):
+    if any(k in text for k in ("ALDI", "LIDL", "SPAR ", "TESCO", "COOP", "UNISHOP", "BIOEGESZSEG", "AUCHAN", "MANNA ABC", "EURO CSEMEGE", "MAGYAR HENTES", "PENNY MARKET", "SP ROAST WEBSHOP", "MA'TYA'S CSEME", "MA TYA S", "BIOTECHUSASHOP", "LIPO TI")):
         return "ÉLELMISZER + NAPI KIADÁSOK | Bevásárlások", ""
     if "DM 386" in text or "ROSSMANN" in text:
         return "ÉLELMISZER + NAPI KIADÁSOK | Háztartási költségek + drogéria", ""
@@ -163,7 +165,7 @@ def classify_row(row):
         return "EGYÉB KIADÁSOK | Csabi - egészségpénztár", "Ellenőrizd: Csabi vagy Erika egészségpénztári befizetése"
     if "PREMIUMEP" in text:
         return "EGYÉB KIADÁSOK | EP-i kártyával fizetett tételek", ""
-    if any(k in text for k in ("HU0303 H&M", "MOHITO", "TEZENIS", "PEPCO", "DEICHMANN", "HA DA HASZNA", "BERSHKA", "SHEIN", "HEAVY TOOLS", "PUMA", "PRIMARK")):
+    if any(k in text for k in ("H&M", "MOHITO", "TEZENIS", "PEPCO", "DEICHMANN", "HA DA HASZNA", "BERSHKA", "SHEIN", "HEAVY TOOLS", "PUMA", "PRIMARK", "DECATHLON")):
         return "EGYÉB KIADÁSOK | Öltözködés", "Ellenőrizd: felnőtt (Öltözködés) vagy gyerek (Nóri/Balázs öltözködés) ruhavásárlás"
     if any(k in text for k in ("SZITAKOTO", "IMPRESSO.HU")):
         return "EGYÉB KIADÁSOK | Könyvek, újságok, posta, fotókönyv", ""
@@ -173,8 +175,11 @@ def classify_row(row):
         return "EGYÉB KIADÁSOK | Sport", ""
     if "MoveMentally" in text:
             return "EGYÉB KIADÁSOK | Sport", ""
-    if "VERTEBRA" in text:
+    if any(k in text for k in ("VERTEBRA", "therapy4u")):
         return "EGYÉB KIADÁSOK | Gyógytorna",""
+    if any(k in text for k in ("zooplus")):
+            return "EGYÉB KIADÁSOK | Füles kiadásai",""
+        
 
     # ---------- Utazás ----------
     if " MOL " in f" {text} " or text.startswith("MOL") or " MOL" in text:
