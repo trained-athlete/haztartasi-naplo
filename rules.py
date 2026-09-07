@@ -145,7 +145,7 @@ def classify_row(row):
         return "BIZTOSÍTÁSI DÍJAK/ADÓK | Gépjárműadó - autó", "Ellenőrizd: autó vagy motor adója"
 
     # ---------- Élelmiszer / napi kiadás ----------
-    if any(k in text for k in ("ALDI", "LIDL", "SPAR ", "TESCO", "COOP", "AUCHAN", "MANNA ABC", "EURO CSEMEGE", "MAGYAR HENTES", "PENNY MARKET", "SP ROAST WEBSHOP", "MA'TYA'S CSEME", "BIOTECHUSASHOP")):
+    if any(k in text for k in ("ALDI", "LIDL", "SPAR ", "TESCO", "COOP", "UNISHOP", "BIOEGESZSEG", "AUCHAN", "MANNA ABC", "EURO CSEMEGE", "MAGYAR HENTES", "PENNY MARKET", "SP ROAST WEBSHOP", "MA'TYA'S CSEME", "MA TYA S", "BIOTECHUSASHOP")):
         return "ÉLELMISZER + NAPI KIADÁSOK | Bevásárlások", ""
     if "DM 386" in text or "ROSSMANN" in text:
         return "ÉLELMISZER + NAPI KIADÁSOK | Háztartási költségek + drogéria", ""
@@ -163,14 +163,16 @@ def classify_row(row):
         return "EGYÉB KIADÁSOK | Csabi - egészségpénztár", "Ellenőrizd: Csabi vagy Erika egészségpénztári befizetése"
     if "PREMIUMEP" in text:
         return "EGYÉB KIADÁSOK | EP-i kártyával fizetett tételek", ""
-    if any(k in text for k in ("HU0303 H&M", "MOHITO", "TEZENIS", "PEPCO", "DEICHMANN", "HA DA HASZNA", "BERSHKA", "SHEIN", "UNISHOP")):
+    if any(k in text for k in ("HU0303 H&M", "MOHITO", "TEZENIS", "PEPCO", "DEICHMANN", "HA DA HASZNA", "BERSHKA", "SHEIN", "HEAVY TOOLS", "PUMA", "PRIMARK")):
         return "EGYÉB KIADÁSOK | Öltözködés", "Ellenőrizd: felnőtt (Öltözködés) vagy gyerek (Nóri/Balázs öltözködés) ruhavásárlás"
     if any(k in text for k in ("SZITAKOTO", "IMPRESSO.HU")):
         return "EGYÉB KIADÁSOK | Könyvek, újságok, posta, fotókönyv", ""
     if "UNICEF" in text:
         return "EGYÉB KIADÁSOK | Adakozás", ""
-    if "Goldgruber Katalin ev." in text:
+    if "Goldgruber Katalin" in text:
         return "EGYÉB KIADÁSOK | Sport", ""
+    if "MoveMentally" in text:
+            return "EGYÉB KIADÁSOK | Sport", ""
     if "VERTEBRA" in text:
         return "EGYÉB KIADÁSOK | Gyógytorna",""
 
@@ -186,7 +188,7 @@ def classify_row(row):
 
     # ---------- Gyerekek ----------
     if "SYLVESTER" in text or "REFORMÁTUS GIMNÁZIUM" in text:
-        return "GYEREKEK | Nóri - gimis tandíj", ""
+        return "GYEREKEK | Balázs iskolai költségek (osztálypénz,kirándulás,verseny,tábor)", ""
 
     # ---------- Szórakozás ----------
     if "KONZOLVILÁG" in text or "KONZOLVILAG" in text:
