@@ -133,6 +133,8 @@ def classify_row(row):
         return "REZSISZÁMLÁK | Apple storage - Csabi", "Ellenőrizd: lehet Apple storage (Csabi/Nóri/Erika) vagy App Store vásárlás is"
     if "AWMN LIFESTYLE" in text or " AWC" in text:
         return "REZSISZÁMLÁK | Erika klubtagság - AWC", ""
+    if "PERPLEXITY" in text:
+        return "REZSISZÁMLÁK | AI előfizetés (Perplexity)", ""
     
     # ---------- Biztosítás / adó ----------
     if "K&H BIZTOSITO" in text:
@@ -190,6 +192,8 @@ def classify_row(row):
         return "UTAZÁS | Parkolás", ""
     if "AUTOPALYA" in text or "AUTÓPÁLYA" in text or "AUTOPÁLYA" in text:
         return "UTAZÁS | Autópályadíjak", ""
+    if "IVANICS MOTOR" in text:
+        return "UTAZÁS | Motoros költségek, szervizdíjak", ""
 
     # ---------- Gyerekek ----------
     if "SYLVESTER" in text or "REFORMÁTUS GIMNÁZIUM" in text:

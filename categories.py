@@ -65,6 +65,7 @@ CATEGORY_GROUPS = [
         "Voiz - Erika",
         "MEDIUM előfizetés",
         "Duolingo előfizetés",
+        "AI előfizetés (Perplexity)",
         "Gerincklub - Almássy Csilla",
         "Kortalanul VIP bázis",
         "Google extra storage",
